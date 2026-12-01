@@ -3,7 +3,6 @@ kind: Service
 metadata:
   name: java-institute-db-svc
 spec:
-  clusterIP: None
   selector:
     app: java-institute-db
   ports:
