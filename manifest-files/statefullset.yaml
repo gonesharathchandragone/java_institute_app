@@ -38,3 +38,12 @@ spec:
         - name: java-institute-db-pvc
           persistentVolumeClaim:
             claimName: java-institute-db-pvc
+      volumeClaimTemplates:
+        - metadata:
+            name: java-institute-db-pvc
+          spec:
+            accessModes: ["ReadWriteOnce"]
+            storageClassName: gp2
+            resources:
+              requests:
+                storage: 5Gi      
