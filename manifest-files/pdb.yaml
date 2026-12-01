@@ -4,6 +4,6 @@ metadata:
   name: java-institute-app-pdb
 spec:
   minAvailable: 2
-selector:
-  matchLabels:
-    app: java-institute-app
+  selector:
+    matchLabels:
+      app: java-institute-app
