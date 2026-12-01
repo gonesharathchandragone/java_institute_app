@@ -31,13 +31,13 @@ spec:
         - name: DB_USER
           valueFrom:
             secretKeyRef:
-              name: secret
-              key: username
+              name: app-db-credentials
+              key: DB_USER
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: secret
-              key: password
+              name: app-db-credentials
+              key: DB_PASSWORD
 
         resources:
           requests:
