@@ -5,12 +5,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login | Sharath DevOps Institute</title>
+  <title>Login | FLM DevOps Institute</title>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
   <main class="card">
-    <h1>Sharath DevOps Institute</h1>
+    <h1>FLM DevOps Institute</h1>
     <p class="sub">Log in to see your courses</p>
 
     <c:if test="${not empty sessionScope.flash}">

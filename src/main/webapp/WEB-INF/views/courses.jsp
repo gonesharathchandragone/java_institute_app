@@ -5,12 +5,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Courses | Sharath DevOps Institute</title>
+  <title>Courses | FLM DevOps Institute</title>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body class="wide">
   <header class="bar">
-    <strong>Sharath DevOps Institute</strong>
+    <strong>FLM DevOps Institute</strong>
     <span>Welcome, <c:out value="${sessionScope.user.fullName}"/>
       <a class="btn" href="${pageContext.request.contextPath}/logout">Logout</a>
     </span>

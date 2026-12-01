@@ -1,4 +1,4 @@
-# Sharath DevOps Institute - Java Web App
+# FLM DevOps Institute - Java Web App
 
 Features: user registration, login (PBKDF2-hashed passwords), session-protected course list, MySQL storage.
 

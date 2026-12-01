@@ -5,13 +5,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Create account | Sharath DevOps Institute</title>
+  <title>Create account | FLM DevOps Institute</title>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
   <main class="card">
     <h1>Create your account</h1>
-    <p class="sub">Sharath DevOps Institute</p>
+    <p class="sub">FLM DevOps Institute</p>
 
     <c:if test="${not empty error}">
       <div class="alert err"><c:out value="${error}"/></div>

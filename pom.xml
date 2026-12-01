@@ -5,16 +5,16 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.sharath.devops</groupId>
   <artifactId>sharath-devops-institute</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <packaging>war</packaging>
-  <name>Sharath DevOps Institute</name>
+  <name>FLM DevOps Institute</name>
 
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <failOnMissingWebXml>false</failOnMissingWebXml>
     <sonar.projectKey>com.sharath.devops:sharath-devops-institute</sonar.projectKey>
-    <sonar.projectName>Sharath DevOps Institute</sonar.projectName>
+    <sonar.projectName>FLM DevOps Institute</sonar.projectName>
     <sonar.host.url>http://localhost:9000</sonar.host.url>
   </properties>
 
