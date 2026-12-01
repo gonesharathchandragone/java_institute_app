@@ -1,0 +1,43 @@
+apiVersion: app/v1
+kind: StatefulSet
+metadata:
+  name: java-institute-db
+spec:
+    serviceName: "java-institute-db"
+    replicas: 1
+    selector:
+      matchLabels:
+        app: java-institute-db
+    template:
+      metadata:
+        labels:
+          app: java-institute-db
+      spec:
+        containers:
+        - name: java-institute-db
+          image: gonesharathchandragone/java_institute:dbimage
+          ports:
+          - containerPort: 3306
+          envFrom:
+          - secretRef:
+              name: secret
+          resources:
+            requests:
+              cpu: "1"
+              memory: "2Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"      
+          volumemounts:
+          - name: java-institute-db-pvc
+            mountPath: /var/lib/mysql    
+
+        Volumeclaimtemplates:
+        - metadata:
+            name: java-institute-db-pvc
+          spec:
+            accessModes: [ "ReadWriteOnce" ]
+            storageClassName: gp2
+            resources:
+              requests:
+                storage: 5Gi     

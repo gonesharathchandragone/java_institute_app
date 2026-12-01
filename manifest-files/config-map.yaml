@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-map
+Data:
+  config.json: |
+    {
+      DB_HOST: mysqldb
+      DB_PORT: 3306
+    }
