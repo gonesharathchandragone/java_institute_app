@@ -1,0 +1,71 @@
+pipeline {
+    agent any
+    tools {
+        maven 'mymaven'
+    }
+
+    stages {
+        stage('cleanWs') {
+            steps {
+                cleanWs()
+            }
+        }
+        stage('code') {
+            steps {
+                git branch: 'main', url: 'https://github.com/gonesharathchandragone/java_institute_app.git'
+            }
+        }
+        stage('build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+        stage('sonarqube') {
+            steps {
+                 withSonarQubeEnv('mysonar') {
+                   sh "mvn clean verify sonar:sonar -Dsonar.projectKey=institute"
+                   }
+            }
+        }
+        stage('qualitygate') {
+            steps {
+                waitForQualityGate abortPipeline: true, credentialsId: 'sonar_secret'
+            }
+        }
+      stage('nexus_artifact') {
+          steps {
+              script {
+                  def pom = readMavenPom file: 'pom.xml'
+                    nexusArtifactUploader artifacts: [[artifactId: "$pom.artifactId", classifier: '', file: "${env.WORKSPACE}/target/${pom.build.finalName}.war", type: 'war']], credentialsId: 'nexus_cred', groupId: "$pom.groupId", nexusUrl: '3.85.15.59:8081', nexusVersion: 'nexus3', protocol: 'http', repository: 'myrepo', version: "$pom.version"              }
+          }
+      }
+      stage('docker_image') {
+          steps {
+              sh '''
+                 docker build -t gonesharathchandragone/java_institute:dbimage_v2 db
+                 docker build -t gonesharathchandragone/java_institute:appimage_v2 .
+                 '''
+          }
+      }
+      stage('trivy_scan') {
+          steps {
+              sh '''
+                 trivy image gonesharathchandragone/java_institute:dbimage_v2
+                 trivy image gonesharathchandragone/java_institute:appimage_v2
+                 '''
+          }
+      }
+      stage('dockerhub') {
+          steps {
+              script {
+                  withDockerRegistry(credentialsId: 'docker_hub_cred') {
+                   sh '''
+                       docker push gonesharathchandragone/java_institute:dbimage_v2
+                       docker push gonesharathchandragone/java_institute:appimage_v2
+                       '''
+                 }     
+              }
+          }
+      }
+    }
+}
