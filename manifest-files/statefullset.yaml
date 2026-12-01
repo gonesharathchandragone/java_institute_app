@@ -18,9 +18,12 @@ spec:
           image: gonesharathchandragone/java_institute:dbimage
           ports:
           - containerPort: 3306
-          envFrom:
-          - secretRef:
-              name: secret
+          env:
+          - name: MYSQL_ROOT_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: secret
+                key: password
           resources:
             requests:
               cpu: "1"
@@ -28,11 +31,11 @@ spec:
             limits:
               cpu: "2"
               memory: "4Gi"      
-          volumemounts:
+          volumeMounts:
           - name: java-institute-db-pvc
             mountPath: /var/lib/mysql    
 
-        Volumeclaimtemplates:
+        volumeClaimTemplates:
         - metadata:
             name: java-institute-db-pvc
           spec:
