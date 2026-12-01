@@ -4,6 +4,8 @@ metadata:
   name: java-institute-app-ingress
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/affinity: "cookie"
+    nginx.ingress.kubernetes.io/affinity-mode: "persistent"
 spec:
   ingressClassName: nginx
   rules:
