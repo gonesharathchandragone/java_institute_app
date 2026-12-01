@@ -19,7 +19,6 @@ spec:
         - containerPort: 8080
         envFrom:
         - configMapRef:
-            configMapKeyRef:
               name: config-map
         resources:
           requests:
