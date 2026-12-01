@@ -1,41 +1,51 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: java-institute-app
+
 spec:
   replicas: 3
+
   selector:
     matchLabels:
       app: java-institute-app
+
   template:
     metadata:
       labels:
         app: java-institute-app
+
     spec:
       containers:
       - name: java-institute-app
         image: gonesharathchandragone/java_institute:appimage
+
         ports:
         - containerPort: 8080
+
         envFrom:
         - configMapRef:
-              name: config-map
+            name: config-map
+
         resources:
           requests:
             cpu: "1"
             memory: "2Gi"
           limits:
             cpu: "2"
-            memory: "4Gi"     
+            memory: "4Gi"
+
         livenessProbe:
           httpGet:
             path: /health
             port: 8080
           initialDelaySeconds: 30
           periodSeconds: 10
+
         readinessProbe:
-          httpGet:  
-          path: /ready
-          port: 8080
+          httpGet:
+            path: /ready
+            port: 8080
           initialDelaySeconds: 15
           periodSeconds: 5
