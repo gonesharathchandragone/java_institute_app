@@ -3,7 +3,7 @@ kind: StatefulSet
 metadata:
   name: java-institute-db
 spec:
-    serviceName: "java-institute-db"
+    serviceName: "java-institute-db-svc"  
     replicas: 1
     selector:
       matchLabels:
