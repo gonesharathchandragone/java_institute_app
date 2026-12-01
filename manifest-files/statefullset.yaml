@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: java-institute-db
-          image: gonesharathchandragone/java_institute:dbimage
+          image: gonesharathchandragone/java_institute:dbimage_v2
           ports:
             - containerPort: 3306
           env:

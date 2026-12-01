@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: java-institute-app
-        image: gonesharathchandragone/java_institute:appimage
+        image: gonesharathchandragone/java_institute:appimage_v2
 
         ports:
         - containerPort: 8080
